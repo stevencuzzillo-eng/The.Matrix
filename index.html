@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>The Matrix: Libations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="matrix-rain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="glitch-overlay" class="glitch-overlay" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main id="app">
+    <section id="boot-screen" class="screen screen--active">
+      <div class="retro-column terminal boot-terminal">
+        <p id="boot-line-1"></p>
+        <p id="boot-line-2"></p>
+        <p id="boot-line-3"></p>
+        <span class="cursor" aria-hidden="true"></span>
+        <button id="connect-call" class="text-button boot-connect" type="button" hidden>TOUCH TO FOLLOW THE WHITE RABBIT</button>
+      </div>
+    </section>
+
+    <section id="first-call" class="screen">
+      <div class="retro-column call-card">
+        <p class="kicker">INCOMING CALL</p>
+        <h1 class="computer-heading">UNKNOWN</h1>
+        <div class="phone-glyph" aria-hidden="true">☎</div>
+        <button id="answer-first" class="outline-button" type="button">ANSWER</button>
+      </div>
+    </section>
+
+    <section id="opening-choice" class="screen">
+      <div class="retro-column choice-wrap">
+        <p class="kicker">TRANSMISSION: MORPHEUS</p>
+        <blockquote class="morpheus-intro">This is your last chance. After this, there is no turning back.</blockquote>
+        <p class="morpheus-copy">You take the blue pill—the story ends. You wake up in your bed and believe whatever you want to believe.</p>
+        <p class="morpheus-copy">You take the red pill—you stay in Wonderland, and I show you how deep the rabbit hole goes.</p>
+        <div class="pill-stage">
+          <button class="pill-option pill-option--red" id="opening-red" type="button" aria-label="Choose the red pill">
+            <span class="capsule capsule--red"><span class="capsule-highlight"></span><span class="capsule-seam"></span></span>
+            <span class="pill-copy"><strong>THE RED PILL</strong><em>Stay in Wonderland.</em></span>
+          </button>
+          <button class="pill-option pill-option--blue" id="opening-blue" type="button" aria-label="Choose the blue pill">
+            <span class="capsule capsule--blue"><span class="capsule-highlight"></span><span class="capsule-seam"></span></span>
+            <span class="pill-copy"><strong>THE BLUE PILL</strong><em>Return to the simulation.</em></span>
+          </button>
+        </div>
+        <p class="choose-label">CHOOSE.</p>
+      </div>
+    </section>
+
+    <section id="transport" class="screen transport-screen">
+      <div class="transport-flash" aria-hidden="true"></div>
+      <div class="retro-column terminal" id="transport-copy"></div>
+    </section>
+
+    <section id="blue-opening-result" class="screen">
+      <div class="retro-column terminal">
+        <p>SIMULATION DECLINED.</p>
+        <p>You wake up in your bed and believe whatever you want to believe.</p>
+        <button id="return-to-choice" class="text-button" type="button">RETURN TO THE CHOICE</button>
+      </div>
+    </section>
+
+    <section id="invitation" class="invitation">
+      <header class="panel hero">
+        <div class="retro-column hero-inner">
+          <p class="kicker">SYSTEM INFORMATION // SUBJECT: <span data-guest-name></span></p>
+          <h1 class="matrix-title" data-text="THE MATRIX">THE MATRIX</h1>
+          <p class="libations-title">LIBATIONS</p>
+          <p class="welcome-line">WELCOME, <span data-guest-name></span>.</p>
+          <div class="event-grid">
+            <div><span>DATE</span><strong id="event-date"></strong></div>
+            <div><span>TIME</span><strong id="event-time"></strong></div>
+            <div><span>ACCESS POINT</span><strong id="event-address"></strong></div>
+            <div><span>DRESS CODE</span><strong id="dress-code"></strong></div>
+          </div>
+          <div id="countdown" class="countdown"></div>
+        </div>
+      </header>
+
+      <section class="panel content-panel">
+        <div class="retro-column content-inner">
+          <p class="kicker">RESIDUAL SELF IMAGE</p>
+          <h2 class="computer-heading">CHOOSE YOUR PROGRAMME.</h2>
+          <div class="fashion-track">
+            <article><span>01</span><h3>NEO</h3><p>Black tailoring. Minimal hardware. Quiet intent.</p></article>
+            <article><span>02</span><h3>TRINITY</h3><p>Gloss, leather, sharp lines and total confidence.</p></article>
+            <article><span>03</span><h3>MORPHEUS</h3><p>Long coat, mirrored lenses and commanding structure.</p></article>
+            <article><span>04</span><h3>AGENTS</h3><p>Immaculate suit. White shirt. Regulation sunglasses.</p></article>
+            <article><span>05</span><h3>ANOMALIES</h3><p>Interpret the simulation however you choose.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel content-panel">
+        <div class="retro-column content-inner">
+          <p class="kicker">LIBATIONS</p>
+          <h2 class="computer-heading">THERE IS NO SPOON.</h2>
+          <div class="menu-lines"><p>RED PILLS</p><p>BLUE PILLS</p><p>STEAK NOT GUARANTEED.</p></div>
+        </div>
+      </section>
+
+      <section id="last-chance" class="panel final-panel">
+        <div class="retro-column content-inner">
+          <p class="kicker">LAST CHANCE // <span data-guest-name></span></p>
+          <h2 class="computer-heading">ONE FINAL CHOICE REMAINS.</h2>
+          <button id="summon-operator" class="outline-button" type="button">RECEIVE THE CALL</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="second-call" class="screen">
+      <div class="retro-column call-card">
+        <p class="kicker">INCOMING CALL</p>
+        <h1 class="computer-heading">OPERATOR</h1>
+        <div class="phone-glyph" aria-hidden="true">☎</div>
+        <button id="answer-second" class="outline-button" type="button">ANSWER</button>
+      </div>
+    </section>
+
+    <section id="final-choice" class="screen">
+      <div class="retro-column choice-wrap">
+        <p class="kicker">TRANSMISSION: MORPHEUS</p>
+        <blockquote class="morpheus-intro">I can only show you the door. You are the one that has to walk through it.</blockquote>
+        <p class="morpheus-copy"><span data-guest-name></span>, will you join us inside the Matrix?</p>
+        <div class="pill-stage">
+          <button class="pill-option pill-option--red" id="final-red" type="button">
+            <span class="capsule capsule--red"><span class="capsule-highlight"></span><span class="capsule-seam"></span></span>
+            <span class="pill-copy"><strong>I ACCEPT</strong><em>Enter the Matrix. Confirm your presence.</em></span>
+          </button>
+          <button class="pill-option pill-option--blue" id="final-blue" type="button">
+            <span class="capsule capsule--blue"><span class="capsule-highlight"></span><span class="capsule-seam"></span></span>
+            <span class="pill-copy"><strong>I DECLINE</strong><em>Remain asleep. Restore the simulation.</em></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification" class="screen cinematic-screen"><div class="connection-core" aria-hidden="true"></div><div class="retro-column terminal verification-terminal" id="verification-copy"></div></section>
+
+    <section id="construct-load" class="screen construct-screen" aria-label="Matrix construct loading sequence">
+      <div class="construct-grid" aria-hidden="true"></div>
+      <div class="construct-aisles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="retro-column construct-copy">
+        <p id="construct-line-1"></p>
+        <p id="construct-line-2"></p>
+        <p id="construct-line-3"></p>
+      </div>
+      <div class="construct-flare" aria-hidden="true"></div>
+    </section>
+
+    <section id="red-outcome" class="screen outcome">
+      <img src="assets/images/red-ending.jpg" alt="" onerror="this.classList.add('image-missing')">
+      <div class="outcome-shade"></div>
+      <div class="retro-column outcome-copy"><p>IDENTITY VERIFIED</p><p>PRESENCE CONFIRMED</p><h2 class="computer-heading">WELCOME TO THE MATRIX</h2><p>SEE YOU INSIDE THE MATRIX, <span data-guest-name></span>.</p><a id="rsvp-link" class="outline-button" href="#" target="_blank" rel="noopener noreferrer">COMPLETE RSVP</a></div>
+    </section>
+
+    <section id="blue-outcome" class="screen outcome">
+      <img src="assets/images/blue-ending.jpg" alt="" onerror="this.classList.add('image-missing')">
+      <div class="outcome-shade"></div>
+      <div class="retro-column outcome-copy"><p>CONNECTION TERMINATED</p><h2 class="computer-heading">SUBJECT HAS CHOSEN TO REMAIN ASLEEP</h2><p>SIMULATION RESTORED</p><button id="reconsider" class="outline-button" type="button">ANSWER THE CALL AGAIN</button></div>
+    </section>
+  </main>
+
+  <audio id="phone-ring" preload="auto" loop src="assets/audio/phone-ring.mp3"></audio>
+  <audio id="background-music" preload="auto" loop src="assets/audio/background.mp3"></audio>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
